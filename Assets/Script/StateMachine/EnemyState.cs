@@ -10,6 +10,7 @@ public class EnemyState : EntityState
 
         rigidbody = enemy.rb;
         anim = enemy.animator;
+        stats = enemy.stats;
     }
 
     public override void UpdateAnimationParameters()

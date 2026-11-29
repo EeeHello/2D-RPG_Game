@@ -20,8 +20,9 @@ public class Entity_VFX : MonoBehaviour
     [Header("Element Colors")]
     [SerializeField] private Color chillVfx = Color.cyan;
     [SerializeField] private Color burnVfx = Color.red;
+    [SerializeField] private Color electricfyVfx = Color.white;
     private Color orignalHitVfxColor;
- 
+
     private void Awake()
     {
         entity = GetComponent<Entity>();
@@ -40,6 +41,11 @@ public class Entity_VFX : MonoBehaviour
         if (element == ElementType.Fire)
         {
             StartCoroutine(PlayStatusVfxCo(duration, burnVfx));
+        }
+
+        if (element == ElementType.Lightning)
+        {
+            StartCoroutine(PlayStatusVfxCo(duration, electricfyVfx));
         }
     }
 
@@ -66,7 +72,7 @@ public class Entity_VFX : MonoBehaviour
         sr.color = Color.white;
     }
 
-    public void CreateOnHItVFX(Transform target, bool isCrit)
+    public void CreateOnHitVFX(Transform target, bool isCrit)
     {
         GameObject hitPrefabs = isCrit ? critVfx : hitVfx;
         GameObject vfx = Instantiate(hitPrefabs, target.position, Quaternion.identity);
@@ -83,6 +89,13 @@ public class Entity_VFX : MonoBehaviour
 
     }
 
+    public void StopAllVfx()
+    {
+        StopAllCoroutines();
+        sr.color = Color.white;
+        sr.material = orginalMaterial;
+    }
+
     public void UpdateOnHitColor(ElementType element)
     {
         if (element == ElementType.Ice)
@@ -93,6 +106,11 @@ public class Entity_VFX : MonoBehaviour
         if (element == ElementType.Fire)
         {
             onHitVfxColor = burnVfx;
+        }
+
+        if (element == ElementType.Lightning)
+        {
+            onHitVfxColor = electricfyVfx;
         }
 
         if (element == ElementType.None)
@@ -116,6 +134,7 @@ public class Entity_VFX : MonoBehaviour
         yield return new WaitForSeconds(onDamageVfxDuration);
         sr.material = orginalMaterial;
     }
+
 
     // sr.material = onDmgMat
     // wait for onDmgVfxDur

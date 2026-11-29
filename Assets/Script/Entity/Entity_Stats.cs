@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Entity_Stats : MonoBehaviour
 {
-    public Stat maxHealth;
+    public Stat_ResourceGroup resource;
     public Stat_MajorGroup major;
     public Stat_OffenseGroup offense;
     public Stat_DefenseGroup defense;
@@ -20,7 +20,7 @@ public class Entity_Stats : MonoBehaviour
     /// <returns></returns>
     public float GetMaxHealth()
     {
-        float baseMaxHP = maxHealth.GetValue();
+        float baseMaxHP = resource.maxHealth.GetValue();
         float bonusMaxHP = major.vitality.GetValue() * 5f;
 
         float finalMaxHP = baseMaxHP + bonusMaxHP;

@@ -4,6 +4,9 @@ using UnityEngine;
 [Serializable]
 public class Stat_OffenseGroup
 {
+
+    public Stat attackSpeed;
+
     // Phys DMG
     public Stat physicalDamage;
     public Stat critDamage;

@@ -29,6 +29,8 @@ public class Player_BasicAttackState : PlayerState
 
         ResetComboIndexIfNeeded();
 
+        SyncAttackSpeed();
+
         // attackDir results equal
         //        -> (if) Question         -> (if) YES               -> (if) NO
         attackDir = player.moveInput.x != 0 ? (int)player.moveInput.x : player.facingDir;

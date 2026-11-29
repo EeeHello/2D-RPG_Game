@@ -18,7 +18,7 @@ public class Enemy_Health : Entity_Health
             return false;
         }
 
-        Debug.Log($"Damage applied. Current HP: {currentHp}");
+        Debug.Log($"Damage applied. Current HP: {currentHealth}");
 
         if (dmgDealer.GetComponent<Player>() != null)
         {

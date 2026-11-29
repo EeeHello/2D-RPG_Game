@@ -40,11 +40,19 @@ public class Enemy : Entity
     [SerializeField] private float playerCheckDistance = 10f;
     public Transform player { get; private set; }
 
+    private float baseMoveSpeed;
+    private float baseBattleSpeed;
+    private float baseAnimSpeed;
+
     protected override void Awake()
     {
         base.Awake();
 
         combat = GetComponent<Entity_Combat>();
+
+        baseMoveSpeed = moveSpeed;
+        baseBattleSpeed = battleMoveSpeed;
+        baseAnimSpeed = animator.speed;
     }
 
     public virtual void SpecialAttack()
@@ -67,19 +75,37 @@ public class Enemy : Entity
 
     public void TryEnterBattleState(Transform player)
     {
+
+        this.player = player;
+        FaceTarget(player); 
+
+
         if (stateMachine.currentState == battleState || stateMachine.currentState == attackState)
         {
             return;
         }
-        this.player = player;
+
         stateMachine.ChangeState(battleState);
     }
+
+    public void FaceTarget(Transform target)
+    {
+        if (target == null) return;
+
+        float dir = target.position.x - transform.position.x;
+        HandleFlip(dir);
+
+    } 
 
     public Transform GetPlayerReference()
     {
         if (player == null)
         {
-            player = PlayerDetected().transform;
+            RaycastHit2D hit = PlayerDetected();
+            if (hit.collider != null)
+            {
+                player = hit.transform;
+            }
         }
 
         return player;
@@ -100,9 +126,7 @@ public class Enemy : Entity
 
     protected override IEnumerator SlowDownEntityCo(float duration, float slowMultiplier)
     {
-        float originalMoveSpeed = moveSpeed;
-        float originalBattleSpeed = battleMoveSpeed;
-        float originalAnimSpeed = animator.speed;
+        Debug.Log($"moveSpeed on slow start: {moveSpeed}");
 
         float speedMultiplier = 1 - slowMultiplier;
 
@@ -112,9 +136,9 @@ public class Enemy : Entity
 
         yield return new WaitForSeconds(duration);
 
-        moveSpeed = originalMoveSpeed;
-        battleMoveSpeed = originalBattleSpeed;
-        animator.speed = originalAnimSpeed;
+        moveSpeed = baseMoveSpeed;
+        battleMoveSpeed = baseBattleSpeed;
+        animator.speed = baseAnimSpeed;
     }
 
     protected override void OnDrawGizmos()

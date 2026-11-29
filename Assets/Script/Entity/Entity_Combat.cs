@@ -20,7 +20,12 @@ public class Entity_Combat : MonoBehaviour
     [Header("Status effect details")]
     [SerializeField] private float defaultDuration = 3f;
     [SerializeField] private float chillSlowMultiplier = 0.2f;
- 
+    [SerializeField] private float SlowEffectMultiplier = 1f;
+    [SerializeField] private float electrifyBuildUP = 0.4f;
+    [Space]
+    [SerializeField] private float fireScale = 0.8f;
+    [SerializeField] private float lightningScale = 2.5f;
+
     private void Awake()
     {
         // Get components of sfx, vfx and stats later
@@ -52,7 +57,7 @@ public class Entity_Combat : MonoBehaviour
             if (targetGotHit)
             {
                 vfx.UpdateOnHitColor(element);
-                vfx.CreateOnHItVFX(target.transform, isCrit);
+                vfx.CreateOnHitVFX(target.transform, isCrit);
             }
         }
     }
@@ -68,15 +73,27 @@ public class Entity_Combat : MonoBehaviour
 
         if (element == ElementType.Ice && statusHandler.CanBeApplied(ElementType.Ice))
         {
-            statusHandler.ApplyChilledEffect(defaultDuration, chillSlowMultiplier * scaleFactor);
+            statusHandler.ApplyChillEffect(defaultDuration, chillSlowMultiplier * scaleFactor);
             Debug.Log("Slow is " + chillSlowMultiplier);
         }
 
         if (element == ElementType.Fire && statusHandler.CanBeApplied(ElementType.Fire))
         {
-            float fireDMG = stats.offense.fireDMG.GetValue() * scaleFactor;
-            statusHandler.ApplyBurnedEffect(defaultDuration, fireDMG);
+            scaleFactor = fireScale;
+            float fireDMG = stats.offense.fireDMG.GetValue() * fireScale;
+            
+            statusHandler.ApplyBurnEffect(defaultDuration, fireDMG);
             Debug.Log("Burn is " + fireDMG);
+        }
+
+        if (element == ElementType.Lightning && statusHandler.CanBeApplied(ElementType.Lightning))
+        {
+            scaleFactor = lightningScale;
+            float shockDuration = 1f;
+            float lightningDMG = stats.offense.lightningDMG.GetValue() * lightningScale;
+
+            statusHandler.ApplyElectrifyEffect(shockDuration, lightningDMG, electrifyBuildUP, SlowEffectMultiplier);
+            Debug.Log("Lightning strike DMG = " + lightningDMG + ", slow multiplier = " + SlowEffectMultiplier);
         }
 
     }
@@ -103,7 +120,7 @@ public class Entity_Combat : MonoBehaviour
         if (targetGotHit)
         {
             vfx.UpdateOnHitColor(element);
-            vfx.CreateOnHItVFX(target.transform, isCrit);
+            vfx.CreateOnHitVFX(target.transform, isCrit);
         }
     }
 

@@ -11,6 +11,9 @@ public abstract class PlayerState : EntityState
 
         anim = player.animator;
         rigidbody = player.rb;
+        stats = player.stats;
+
+
         playerInputSet = player.input;
     }
 

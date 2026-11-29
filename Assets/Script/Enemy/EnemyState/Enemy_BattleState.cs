@@ -34,6 +34,8 @@ public class Enemy_BattleState : EnemyState
     {
         base.Update();
 
+        player = enemy.player;
+
         if (enemy.PlayerDetected() == true)
             UpdateBattleTimer();
 
